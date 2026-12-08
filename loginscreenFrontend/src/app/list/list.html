@@ -1,0 +1,244 @@
+
+<main class="admin-page">
+  <svg
+    class="background-lines"
+    viewBox="0 0 1440 900"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+  >
+    <path d="M-200 180 C150 20, 350 330, 620 190 S1050 20, 1600 240" />
+    <path d="M-220 230 C130 70, 330 380, 600 240 S1030 70, 1580 290" />
+    <path d="M-240 280 C110 120, 310 430, 580 290 S1010 120, 1560 340" />
+
+    <path d="M-100 850 C250 650, 400 900, 700 720 S1150 500, 1550 680" />
+    <path d="M-120 900 C230 700, 380 950, 680 770 S1130 550, 1530 730" />
+
+    <path d="M900 -100 C720 180, 1050 300, 900 500 S750 800, 950 1000" />
+  </svg>
+
+  <section class="admin-content">
+
+    <header class="admin-header">
+      <div>
+        <span class="section-label">ADMINISTRATION</span>
+        <h1>Users management</h1>
+        <p>View users registered on the system</p>
+      </div>
+
+      <div class="header-actions">
+
+        <span class="admin-badge">Administrative panel</span>
+
+        <button
+          class="logout-button"
+          type="button"
+          (click)="logout()"
+        >
+          Log-out
+        </button>
+
+      </div>
+    </header>
+
+    
+
+    <section class="users-panel">
+
+      <div class="panel-header">
+        <div>
+          <h2>Registered users</h2>
+          <p>Info registered on the database</p>
+        </div>
+      </div>
+
+      <div class="table-container">
+
+        <table class="users-table">
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Username</th>
+              <th>E-mail</th>
+              <th>Administrator</th>
+              <th>Status</th>
+              <th>Last login</th>
+              <th>Resgiter date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (user of users(); track user.id) {
+              <tr>
+                <td class="user-id">#{{ user.id }}</td>
+
+                <td class="username-cell">
+                  {{ user.username }}
+                </td>
+
+                <td class="email-cell">
+                  {{ user.email || '—' }}
+                </td>
+
+                <td>
+                  <span
+                    class="status-badge"
+                    [class.yes]="user.is_staff"
+                    [class.no]="!user.is_staff"
+                  >
+                    {{ user.is_staff ? 'Yes' : 'No' }}
+                  </span>
+                </td>
+
+                <td>
+                  <span
+                    class="status-badge"
+                    [class.yes]="user.is_active"
+                    [class.no]="!user.is_active"
+                  >
+                    {{ user.is_active ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+
+                <td class="date-cell">
+                  {{ user.last_login
+                    ? (user.last_login | date:'dd/MM/yyyy HH:mm')
+                    : 'Never'
+                  }}
+                </td>
+
+                <td class="date-cell">
+                  {{ user.date_joined | date:'dd/MM/yyyy HH:mm' }}
+                </td>
+                <td class="actions-cell">
+                  @if (currentUser()?.is_staff) {
+                    <div class="actions-container">
+                      <button
+                        class="action-button edit-button"
+                        type="button"
+                        (click)="editUser(user)"
+                      >
+                        Edit
+                      </button>
+
+                      <button
+                        class="action-button delete-button"
+                        type="button"
+                        (click)="deleteUser(user.id)"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  } @else {
+                    <span class="no-permission">—</span>
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7" class="empty-state">
+                  No user found
+                </td>
+              </tr>
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    @if (isEditing()){
+      @if (selectedUser(); as user) {
+        <div class="modal-overlay">
+
+          <section class="edit-modal">
+
+            <header class="modal-header">
+              <div>
+                <span class="section-label">ADMINISTRATION</span>
+                <h2>Edit user</h2>
+                <p>Update the selected account info.</p>
+              </div>
+
+              <button
+                class="modal-close"
+                type="button"
+                (click)="closeModal()"
+              >
+                ×
+              </button>
+            </header>
+
+            <form (ngSubmit)="saveUser()">
+
+              <div class="form-group">
+                <label for="username">Username</label>
+
+                <input
+                  id="username"
+                  type="text"
+                  name="username"
+                  [(ngModel)]="user.username"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="email">E-mail</label>
+
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  [(ngModel)]="user.email"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="is_active">Account Status</label>
+
+                <select
+                  id="is_active"
+                  name="is_active"
+                  [(ngModel)]="user.is_active"
+                >
+                  <option [ngValue]="true">Active</option>
+                  <option [ngValue]="false">Inactive</option>
+                </select>
+              </div>
+
+              <footer class="modal-footer">
+
+                <button
+                  class="cancel-button"
+                  type="button"
+                  (click)="closeModal()"
+                >
+                  Cancel
+                </button>
+
+                <button
+                  class="save-button"
+                  type="submit"
+                >
+                  Save
+                </button>
+
+              </footer>
+
+            </form>
+
+          </section>
+
+        </div>
+      }
+    }
+
+  </section>
+
+</main>

@@ -1,0 +1,68 @@
+
+<main class="auth-page">
+  <svg class="background-lines"
+       viewBox="0 0 1440 900"
+       preserveAspectRatio="xMidYMid slice"
+       aria-hidden="true">
+
+    <path d="M-150 650 C180 420, 300 850, 650 590 S1100 250, 1590 410" />
+    <path d="M-180 710 C150 480, 350 900, 700 650 S1150 320, 1600 480" />
+    <path d="M-200 770 C180 550, 400 950, 750 710 S1200 390, 1650 550" />
+    <path d="M-100 590 C250 360, 400 760, 720 520 S1200 200, 1550 350" />
+
+    <path d="M-100 250 C250 400, 450 100, 800 300 S1200 600, 1550 450" />
+    <path d="M-100 300 C250 450, 450 150, 800 350 S1200 650, 1550 500" />
+
+  </svg>
+
+  <section class="auth-content">
+
+    <header class="auth-header">
+      <h1>Welcome back</h1>
+      <p>Log in to your account.</p>
+    </header>
+
+    <form class="auth-form" (submit)="login($event)">
+
+      <div class="form-group">
+        <label for="username">User</label>
+
+        <input
+          id="username"
+          type="text"
+          name="username"
+          placeholder="Username"
+          [(ngModel)]="username"
+          autocomplete="username"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+
+        <input
+          id="password"
+          type="password"
+          name="password"
+          placeholder="Password_123"
+          [(ngModel)]="password"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <button type="submit" class="submit-button">
+        Log-in
+      </button>
+
+    </form>
+
+    <footer class="auth-footer">
+      <span>Dont have an account?</span>
+      <a href="#" class="text-link">Sign in</a>
+    </footer>
+
+  </section>
+
+</main>

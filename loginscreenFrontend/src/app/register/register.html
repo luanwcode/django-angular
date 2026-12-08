@@ -1,0 +1,97 @@
+
+<main class="auth-page">
+  <svg
+    class="background-lines"
+    viewBox="0 0 1440 900"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+  >
+    <path d="M-200 900 C100 720, 180 450, 430 390 S800 520, 1030 250 S1300 40, 1600 -100" />
+    <path d="M-250 950 C80 760, 220 500, 470 440 S830 570, 1070 300 S1340 90, 1650 -50" />
+    <path d="M-300 1000 C50 800, 250 550, 510 490 S870 620, 1110 350 S1380 140, 1700 0" />
+
+    <path d="M-100 100 C180 220, 350 80, 570 190 S850 430, 1100 380 S1350 250, 1550 350" />
+    <path d="M-130 150 C150 270, 320 130, 540 240 S820 480, 1070 430 S1320 300, 1520 400" />
+
+    <path d="M100 950 C300 720, 600 820, 780 650 S1050 500, 1450 650" />
+  </svg>
+
+  <section class="auth-content">
+
+    <header class="auth-header">
+      <h1>Create your account</h1>
+      <p>Fill out the information below to get started.</p>
+    </header>
+
+    <form class="auth-form" (submit)="register($event)">
+
+      <div class="form-group">
+        <label for="username">Username</label>
+
+        <input
+          id="username"
+          type="text"
+          name="username"
+          placeholder="Type in your username"
+          [(ngModel)]="username"
+          autocomplete="username"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-mail</label>
+
+        <input
+          id="email"
+          type="email"
+          name="email"
+          placeholder="Type in your email"
+          [(ngModel)]="email"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+
+        <input
+          id="password"
+          type="password"
+          name="password"
+          placeholder="Create a password"
+          [(ngModel)]="password"
+          autocomplete="new-password"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm password</label>
+
+        <input
+          id="confirmPassword"
+          type="password"
+          name="confirmPassword"
+          placeholder="Type in your password again"
+          [(ngModel)]="confirmPassword"
+          autocomplete="new-password"
+          required
+        >
+      </div>
+
+      <button type="submit" class="submit-button">
+        Create account
+      </button>
+
+    </form>
+
+    <footer class="auth-footer">
+      <span>Already have an account?</span>
+      <a href="/login" class="text-link">Log-in</a>
+    </footer>
+
+  </section>
+
+</main>
